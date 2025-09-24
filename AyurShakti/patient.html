@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - AyurSutra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #2a7d2e;
+            color: white;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #1e5c21;
+            transform: translateY(-2px);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #2a7d2e;
+            color: #2a7d2e;
+        }
+
+        .btn-outline:hover {
+            background-color: #2a7d2e;
+            color: white;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2a7d2e;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #2a7d2e;
+        }
+
+        .login-btn {
+            background-color: transparent;
+            border: 2px solid #2a7d2e;
+            color: #2a7d2e;
+            padding: 8px 20px;
+        }
+
+        .login-btn:hover {
+            background-color: #2a7d2e;
+            color: white;
+        }
+
+        /* Patient Dashboard Styles */
+        .dashboard {
+            padding: 40px 0;
+        }
+
+        .dashboard-header {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .welcome-section {
+            margin-bottom: 30px;
+        }
+
+        .welcome-section h1 {
+            font-size: 2rem;
+            color: #2a7d2e;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .dashboard-nav {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .nav-item.active {
+            border-bottom: 3px solid #2a7d2e;
+            color: #2a7d2e;
+            font-weight: 600;
+        }
+
+        .nav-item:hover {
+            color: #2a7d2e;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: #f0f7f0;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2a7d2e;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: #2a7d2e;
+            border-radius: 5px;
+        }
+
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .content-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #2a7d2e;
+        }
+
+        .treatment-info {
+            margin-bottom: 20px;
+        }
+
+        .treatment-info h3 {
+            margin-bottom: 10px;
+            color: #2a7d2e;
+        }
+
+        .treatment-info p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .precaution-box {
+            background-color: #f9f9f9;
+            border-left: 4px solid #2a7d2e;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .precaution-box h4 {
+            color: #2a7d2e;
+            margin-bottom: 10px;
+        }
+
+        .precaution-list {
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+
+        .precaution-list li {
+            margin-bottom: 5px;
+            color: #666;
+        }
+
+        .session-list {
+            margin-top: 20px;
+        }
+
+        .session-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .session-item:last-child {
+            border-bottom: none;
+        }
+
+        .session-details {
+            flex: 1;
+        }
+
+        .session-details h3 {
+            margin-bottom: 5px;
+        }
+
+        .session-details p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .session-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .sidebar-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-title {
+            font-size: 1.2rem;
+            color: #2a7d2e;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover {
+            background-color: #f0f7f0;
+            color: #2a7d2e;
+        }
+
+        .sidebar-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #ddd;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2a7d2e;
+            margin-bottom: 15px;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a:hover {
+            color: #2a7d2e;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .footer-bottom a {
+            color: #2a7d2e;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .dashboard-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .sidebar-card {
+                flex: 1;
+                min-width: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 15px;
+            }
+            
+            .dashboard-nav {
+                flex-wrap: wrap;
+            }
+            
+            .nav-item {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .dashboard {
+                padding: 20px 0;
+            }
+            
+            .dashboard-header, .content-card, .sidebar-card {
+                padding: 20px;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .session-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .session-details {
+                margin-bottom: 10px;
+            }
+            
+            .session-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-leaf"></i> AyurSutra
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Hospitals</a></li>
+                        <li><a href="#">Treatments</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="doctor-dashboard.html">Dashboard</a></li>
+                        <li><a href="index.html" class="btn login-btn">Logout</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Patient Dashboard -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="welcome-section">
+                    <h1>Welcome back, Priya!</h1>
+                    <p>Track your wellness journey and manage your treatments</p>
+                </div>
+                
+                <div class="dashboard-nav">
+                    <div class="nav-item active">Overview</div>
+                    <div class="nav-item">Sessions</div>
+                    <div class="nav-item">Progress</div>
+                    <div class="nav-item">Notifications</div>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-value">Basti Therapy</div>
+                        <div class="stat-label">Current Treatment</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">13/20</div>
+                        <div class="stat-label">Sessions Completed</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">Jan 15, 10:00 AM</div>
+                        <div class="stat-label">Next Session</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">65%</div>
+                        <div class="stat-label">Progress</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-content">
+                <div class="main-content">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Current Treatment Progress</h2>
+                        </div>
+                        
+                        <div class="treatment-info">
+                            <h3>Panchakarma Detox Program</h3>
+                            <p>Under the care of Dr. Priya Sharma</p>
+                        </div>
+                        
+                        <div class="treatment-info">
+                            <h3>Basti Therapy</h3>
+                            <p>13 of 20 sessions completed</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Treatment Precautions</h2>
+                        </div>
+                        
+                        <div class="precaution-box">
+                            <h4>Pre-Precautions</h4>
+                            <ul class="precaution-list">
+                                <li>Follow a light diet 24 hours before the session</li>
+                                <li>Avoid heavy, oily, or spicy foods</li>
+                                <li>Stay well hydrated with warm water</li>
+                                <li>Get adequate rest the night before</li>
+                                <li>Inform your doctor about any medications you're taking</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="precaution-box">
+                            <h4>Post-Precautions</h4>
+                            <ul class="precaution-list">
+                                <li>Rest for at least 2 hours after the session</li>
+                                <li>Follow the specific diet plan provided by your doctor</li>
+                                <li>Avoid exposure to cold wind or water</li>
+                                <li>Drink warm herbal teas as recommended</li>
+                                <li>Practice gentle yoga or light walking as advised</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Upcoming Sessions</h2>
+                        </div>
+                        
+                        <div class="session-list">
+                            <div class="session-item">
+                                <div class="session-details">
+                                    <h3>Basti Therapy</h3>
+                                    <p>2024-01-15 at 10:00 AM • Dr. Priya Sharma</p>
+                                    <p>Ayur Wellness Center</p>
+                                </div>
+                                <div class="session-actions">
+                                    <button class="btn btn-small btn-outline">Reschedule</button>
+                                </div>
+                            </div>
+                            
+                            <div class="session-item">
+                                <div class="session-details">
+                                    <h3>Abhyanga Massage</h3>
+                                    <p>2024-01-17 at 2:00 PM • Dr. Priya Sharma</p>
+                                    <p>Ayur Wellness Center</p>
+                                </div>
+                                <div class="session-actions">
+                                    <button class="btn btn-small btn-outline">Reschedule</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar">
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">Quick Actions</h3>
+                        <ul class="sidebar-menu">
+                            <li><a href="#"><i class="fas fa-calendar-alt"></i> My Schedule</a></li>
+                            <li><a href="#"><i class="fas fa-file-medical"></i> Treatment Plans</a></li>
+                            <li><a href="#"><i class="fas fa-chart-line"></i> Progress Reports</a></li>
+                            <li><a href="#"><i class="fas fa-bell"></i> Notifications</a></li>
+                            <li><a href="#"><i class="fas fa-user-circle"></i> Profile Settings</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">Recent Activity</h3>
+                        <ul class="sidebar-menu">
+                            <li><a href="#"><i class="fas fa-check-circle"></i> Completed Session #13</a></li>
+                            <li><a href="#"><i class="fas fa-star"></i> Progress improved by 5%</a></li>
+                            <li><a href="#"><i class="fas fa-comment-medical"></i> Doctor's note added</a></li>
+                            <li><a href="#"><i class="fas fa-prescription"></i> New diet plan available</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">AyurSutra</div>
+                    <p>Your trusted partner in holistic wellness through authentic Panchakarma treatments and modern healthcare management.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Treatments</a></li>
+                        <li><a href="#">Hospitals</a></li>
+                        <li><a href="#">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Panchakarma Treatments</h4>
+                    <ul>
+                        <li><a href="#">Vaman (Therapeutic Vomiting)</a></li>
+                        <li><a href="#">Virechan (Purgation)</a></li>
+                        <li><a href="#">Basti (Medicated Enema)</a></li>
+                        <li><a href="#">Nasya (Nasal Therapy)</a></li>
+                        <li><a href="#">Raktamokshana (Bloodletting)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>123 Wellness Street</li>
+                        <li>Ayurveda District</li>
+                        <li>Health City, HC 12345</li>
+                        <li>+1 (555) 123-4567</li>
+                        <li>info@ayursutra.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AyurSutra. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // In a real app, this would load the appropriate content
+                alert('Loading ' + this.textContent + ' section...');
+            });
+        });
+        
+        // Reschedule functionality
+        document.querySelectorAll('.session-actions .btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const sessionTitle = this.closest('.session-item').querySelector('h3').textContent;
+                alert('Opening reschedule form for: ' + sessionTitle);
+            });
+        });
+        
+        // Progress bar animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>

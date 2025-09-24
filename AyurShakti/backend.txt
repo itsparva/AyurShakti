@@ -1,0 +1,4 @@
+1. login ma send karelo data accept karine ene check karvano chhe ane je kai result aave 
+   i.e. success or failure , ene jason ma return karvano chhe // login.html/693
+
+2. log out mate process karvani chhe. // 

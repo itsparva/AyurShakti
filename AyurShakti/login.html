@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AyurSutra</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #2a7d2e;
+            color: white;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #1e5c21;
+            transform: translateY(-2px);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #2a7d2e;
+            color: #2a7d2e;
+        }
+
+        .btn-outline:hover {
+            background-color: #2a7d2e;
+            color: white;
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2a7d2e;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #2a7d2e;
+        }
+
+        .login-btn {
+            background-color: transparent;
+            border: 2px solid #2a7d2e;
+            color: #2a7d2e;
+            padding: 8px 20px;
+        }
+
+        .login-btn:hover {
+            background-color: #2a7d2e;
+            color: white;
+        }
+
+        /* Login Section Styles */
+        .login-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 60px 0;
+        }
+
+        .login-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .login-welcome {
+            padding-right: 30px;
+        }
+
+        .login-welcome h1 {
+            font-size: 2.5rem;
+            color: #2a7d2e;
+            margin-bottom: 20px;
+        }
+
+        .login-welcome p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .role-selection {
+            margin-top: 30px;
+        }
+
+        .role-title {
+            font-size: 1.3rem;
+            color: #2a7d2e;
+            margin-bottom: 15px;
+        }
+
+        .role-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .role-card {
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .role-card:hover {
+            border-color: #2a7d2e;
+            transform: translateY(-5px);
+        }
+
+        .role-card.active {
+            border-color: #2a7d2e;
+            background-color: #f0f7f0;
+        }
+
+        .role-icon {
+            font-size: 2rem;
+            color: #2a7d2e;
+            margin-bottom: 10px;
+        }
+
+        .role-card h3 {
+            margin-bottom: 5px;
+            color: #2a7d2e;
+        }
+
+        .role-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .login-form-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            color: #2a7d2e;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #2a7d2e;
+            outline: none;
+        }
+
+        .captcha-section {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .captcha-code {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #2a7d2e, #1e5c21);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px dashed #2a7d2e;
+            border-radius: 4px;
+        }
+
+        .captcha-input {
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+
+        .remember-me input {
+            margin-right: 8px;
+        }
+
+        .demo-login {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .demo-login a {
+            color: #2a7d2e;
+            font-weight: 600;
+        }
+
+        .demo-login a:hover {
+            text-decoration: underline;
+        }
+
+        .admin-contact {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #ddd;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2a7d2e;
+            margin-bottom: 15px;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a:hover {
+            color: #2a7d2e;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .footer-bottom a {
+            color: #2a7d2e;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .login-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .login-welcome {
+                padding-right: 0;
+                text-align: center;
+            }
+            
+            .role-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 15px;
+            }
+            
+            .login-section {
+                padding: 40px 0;
+            }
+            
+            .role-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .login-form-container {
+                padding: 25px;
+            }
+            
+            .login-welcome h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-leaf"></i> AyurSutra
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Hospitals</a></li>
+                        <li><a href="#">Treatments</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#" class="btn login-btn">Login</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <section class="login-section">
+        <div class="container">
+            <div class="login-container">
+                <div class="login-welcome">
+                    <h1>Welcome to AyurSutra</h1>
+                    <p>Access your personalized dashboard based on your role in our healthcare ecosystem.</p>
+                    
+                    <div class="role-selection">
+                        <h2 class="role-title">Select Your Role</h2>
+                        <div class="role-cards">
+                            <div class="role-card active" data-role="patient">
+                                <div class="role-icon">
+                                    <i class="fas fa-user-injured"></i>
+                                </div>
+                                <h3>Patient</h3>
+                                <p>Access your treatment plans and appointments</p>
+                            </div>
+                            <div class="role-card" data-role="doctor">
+                                <div class="role-icon">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <h3>Doctor</h3>
+                                <p>Manage patient schedules and treatment records</p>
+                            </div>
+                            <div class="role-card" data-role="admin">
+                                <div class="role-icon">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <h3>Admin</h3>
+                                <p>Oversee hospital operations and management</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="login-form-container">
+                    <h2 class="form-title">Login to Your Account</h2>
+                    
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                        </div>
+                        
+                        <div class="captcha-section">
+                            <div class="form-group">
+                                <label for="captcha">Security Verification</label>
+                                <div class="captcha-code" id="captchaDisplay">GfXAqz</div>
+                                <input type="text" id="captcha" class="captcha-input" placeholder="Enter CAPTCHA" required>
+                            </div>
+                            <button type="button" class="btn btn-small btn-outline" id="refreshCaptcha">Refresh CAPTCHA</button>
+                        </div>
+                        
+                        <div class="form-options">
+                            <div class="remember-me">
+                                <input type="checkbox" id="remember">
+                                <label for="remember">Remember me for 30 days</label>
+                            </div>
+                            <a href="#">Forgot Password?</a>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-full">Sign In</button>
+                        
+                        <div class="demo-login">
+                            <a href="#" id="demoLogin">Sign In as Demo User →</a>
+                        </div>
+                        
+                        <div class="admin-contact">
+                            <p>Don't have an account? <a href="#">Contact your administrator</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">AyurSutra</div>
+                    <p>Your trusted partner in holistic wellness through authentic Panchakarma treatments and modern healthcare management.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Treatments</a></li>
+                        <li><a href="#">Hospitals</a></li>
+                        <li><a href="#">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Panchakarma Treatments</h4>
+                    <ul>
+                        <li><a href="#">Vaman (Therapeutic Vomiting)</a></li>
+                        <li><a href="#">Virechan (Purgation)</a></li>
+                        <li><a href="#">Basti (Medicated Enema)</a></li>
+                        <li><a href="#">Nasya (Nasal Therapy)</a></li>
+                        <li><a href="#">Raktamokshana (Bloodletting)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>123 Wellness Street</li>
+                        <li>Ayurveda District</li>
+                        <li>Health City, HC 12345</li>
+                        <li>+1 (555) 123-4567</li>
+                        <li>info@ayursutra.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AyurSutra. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        let userRole = null; 
+        // Role selection functionality
+        document.querySelectorAll('.role-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.role-card').forEach(c => {
+                    c.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Update form title based on selected role
+                const userRole = this.getAttribute('data-role');
+                const roleName = this.querySelector('h3').textContent;
+                document.querySelector('.form-title').textContent = `Login as ${roleName}`;
+            });
+        });
+        
+        // CAPTCHA refresh functionality
+        document.getElementById('refreshCaptcha').addEventListener('click', function() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let newCaptcha = '';
+            for (let i = 0; i < 6; i++) {
+                newCaptcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('captchaDisplay').textContent = newCaptcha;
+            document.getElementById('captcha').value = '';
+        });
+        
+        // Demo login functionality
+        document.getElementById('demoLogin').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const activeRole = document.querySelector('.role-card.active').getAttribute('data-role');
+            let demoEmail, demoPassword, redirectUrl;
+            
+            switch(activeRole) {
+                case 'patient':
+                    demoEmail = 'patient.demo@ayursutra.com';
+                    demoPassword = 'patient123';
+                    redirectUrl = 'patient-dashboard.html';
+                    break;
+                case 'doctor':
+                    demoEmail = 'doctor.demo@ayursutra.com';
+                    demoPassword = 'doctor123';
+                    redirectUrl = 'doctor-dashboard.html';
+                    break;
+                case 'admin':
+                    demoEmail = 'admin.demo@ayursutra.com';
+                    demoPassword = 'admin123';
+                    redirectUrl = 'admin-dashboard.html';
+                    break;
+            }
+            
+            document.getElementById('email').value = demoEmail;
+            document.getElementById('password').value = demoPassword;
+            document.getElementById('captcha').value = document.getElementById('captchaDisplay').textContent;
+            
+            alert(`Demo credentials filled for ${activeRole} role. Click Sign In to continue.`);
+            
+            // In a real application, you would submit the form here
+            // For demo purposes, we'll just show a success message
+            setTimeout(() => {
+                alert(`Login successful! Redirecting to ${activeRole} dashboard...`);
+                // window.location.href = redirectUrl;
+            }, 1000);
+        });
+        
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const captchaInput = document.getElementById('captcha').value;
+            const captchaDisplay = document.getElementById('captchaDisplay').textContent;
+            const activeRole = document.querySelector('.role-card.active').getAttribute('data-role');
+            
+            if (captchaInput !== captchaDisplay) {
+                alert('CAPTCHA verification failed. Please try again.');
+                document.getElementById('refreshCaptcha').click();
+                return;
+            }
+            
+            // Simulate login process
+            alert(`Logging in as ${activeRole} with email: ${email}`);
+            
+          
+            // For demo purposes, we'll simulate a successful login
+            setTimeout(() => {
+                alert('Login successful! Redirecting to your dashboard...');
+                // Redirect based on role
+                switch(activeRole) {
+                    case 'patient':
+                        window.location.href = 'patient.html';
+                        break;
+                    case 'doctor':
+                        window.location.href = 'doctor.html';
+                        break;
+                    case 'admin':
+                        window.location.href = 'admin.html';
+                        break;
+                }
+            }, 1000);
+        });
+
+        //the real code we use when we complete the backend
+
+        async function handleLogin(event) {
+  event.preventDefault(); // stop form from refreshing page
+
+  // Step 1: collect inputs
+  const loginData = {
+    role: userRole, // "patient", "doctor", or "admin"
+    email: document.getElementById("email").value.trim(),
+    password: document.getElementById("password").value.trim(),
+    captcha: document.getElementById("captcha").value.trim()
+  };
+
+  // Step 2: send request
+  const response = await fetch("http://localhost/login.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(loginData)
+  });
+
+  // Step 3: read backend response
+  const result = await response.json();
+
+  // Step 4: handle result
+  if (result.success) {
+    if (result.role === "patient") window.location.href = "patient.html";
+    else if (result.role === "doctor") window.location.href = "doctor.html";
+    else if (result.role === "admin") window.location.href = "admin.html";
+  } else {
+    alert("Login failed: " + result.message);
+  }
+}
+
+        // Generate initial CAPTCHA
+        document.getElementById('refreshCaptcha').click();
+    </script>
+</body>
+</html>
